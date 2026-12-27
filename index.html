@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en" data-font-name="Round Sans" data-font-version="0.100">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Round Sans, a variable font with a roundness axis</title>
+<meta name="description" content="Round Sans is a free variable sans for Latin, Cyrillic and Greek. One axis takes it from sharp corners to fully round ones, and Ukrainian її has its own drawing.">
+<meta name="theme-color" content="#d3e8e1">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/webfont.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="assets/font-data.js" defer></script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="bar-name" href="#top">Round Sans</a>
+  <nav aria-label="Sections">
+    <a href="#roundness">Roundness</a>
+    <a href="#tester">Try it</a>
+    <a href="#weights">Weights</a>
+    <a href="#ukrainian">Ukrainian</a>
+    <a href="#scripts">Scripts</a>
+    <a href="#characters">Characters</a>
+    <a href="#license">License</a>
+  </nav>
+  <label class="bar-round needs-js"><span>Roundness</span>
+    <input type="range" min="0" max="100" value="100" data-axis="ROND">
+  </label>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <h1><span>Round</span> <span>Sans</span></h1>
+  <div class="hero-text">
+    <p>A free variable sans for Latin, Cyrillic and Greek. One of its axes takes the corners off.</p>
+    <p class="actions">
+      <a class="button" href="RoundSans-0.100.zip" download>Download the font</a>
+      <a class="button quiet" href="#tester">Try it</a>
+    </p>
+  </div>
+  <div class="rounder needs-js">
+    <label for="hero-round">Drag to round this page</label>
+    <input id="hero-round" type="range" min="0" max="100" value="100" data-axis="ROND">
+    <output for="hero-round" data-out="ROND">100</output>
+  </div>
+</section>
+
+<section class="roundness" id="roundness">
+  <div class="wrap">
+    <h2>What the axis takes away</h2>
+    <div class="cut" role="img" aria-label="Large letters. The parts removed by rounding are shown in red.">
+      <span class="cut-sharp" aria-hidden="true">Raж4</span>
+      <span class="cut-round" aria-hidden="true">Raж4</span>
+    </div>
+    <div class="cut-controls needs-js">
+      <div class="choices" role="group" aria-label="Letters to show">
+        <button type="button" aria-pressed="true" data-cut="Raж4">Raж4</button>
+        <button type="button" aria-pressed="false" data-cut="Жук">Жук</button>
+        <button type="button" aria-pressed="false" data-cut="Ωδή">Ωδή</button>
+        <button type="button" aria-pressed="false" data-cut="Eft&amp;">Eft&amp;</button>
+      </div>
+      <div class="choices" role="group" aria-label="Roundness">
+        <button type="button" data-rond="0">0</button>
+        <button type="button" data-rond="25">25</button>
+        <button type="button" data-rond="50">50</button>
+        <button type="button" data-rond="75">75</button>
+        <button type="button" data-rond="100">100</button>
+      </div>
+    </div>
+    <div class="three">
+      <p>At 0 the letters keep the sharp drawing of Roboto Flex. At 100 stroke ends become half circles.</p>
+      <p>Only outer corners change. Inner corners stay sharp, so joins stay clear in heavy weights.</p>
+      <p>Letter widths never change. Round a finished layout and every line breaks where it did before.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tester" id="tester">
+  <div class="wrap">
+    <h2>Try it</h2>
+    <div class="panel">
+      <div class="sample" id="sample" role="textbox" aria-multiline="true" aria-label="Sample text, editable" contenteditable="true" spellcheck="false">Same bones, softer corners</div>
+      <div class="needs-js">
+        <div class="choices samples" role="group" aria-label="Sample text">
+          <button type="button" data-lang="en" data-text="Same bones, softer corners">English</button>
+          <button type="button" data-lang="uk" data-text="Її їжак з’їв ґаву">Українська</button>
+          <button type="button" data-lang="el" data-text="Στρογγυλές γωνίες">Ελληνικά</button>
+          <button type="button" data-lang="en" data-text="№ 5, 1 250 ₴, 48% &amp; €9">Figures</button>
+        </div>
+        <div class="sliders" id="sliders">
+          <label>Roundness <output data-out="ROND">100</output><input type="range" data-axis="ROND" min="0" max="100" value="100"></label>
+          <label>Weight <output data-out="wght">700</output><input type="range" data-axis="wght" min="100" max="1000" value="700"></label>
+          <label>Width <output data-out="wdth">100</output><input type="range" data-axis="wdth" min="25" max="151" value="100"></label>
+          <label>Optical size <output data-out="opsz">36</output><input type="range" data-axis="opsz" min="8" max="144" value="36"></label>
+          <label>Slant <output data-out="slnt">0</output><input type="range" data-axis="slnt" min="-10" max="0" value="0"></label>
+          <label>Text size <output data-out="size">96</output><input type="range" data-axis="size" min="16" max="240" value="96"></label>
+        </div>
+        <div class="css-line">
+          <code id="css-out"></code>
+          <button type="button" class="button small" id="copy">Copy CSS</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="weights" id="weights">
+  <div class="wrap">
+    <div class="split">
+      <h2>Ten weights, any width</h2>
+      <div class="weight-controls needs-js">
+        <label>Width <output data-out="listwdth">100</output><input type="range" data-axis="listwdth" min="25" max="151" value="100"></label>
+        <label class="switch"><input type="checkbox" id="slanted"> <span>Slanted</span></label>
+      </div>
+    </div>
+    <ol class="weight-list">
+      <li style="--w:100"><small>Thin 100</small> <span>cherry <span lang="uk">вишня</span> <span lang="el">κεράσι</span></span></li>
+      <li style="--w:200"><small>ExtraLight 200</small> <span>cherry <span lang="uk">вишня</span> <span lang="el">κεράσι</span></span></li>
+      <li style="--w:300"><small>Light 300</small> <span>cherry <span lang="uk">вишня</span> <span lang="el">κεράσι</span></span></li>
+      <li style="--w:400"><small>Regular 400</small> <span>cherry <span lang="uk">вишня</span> <span lang="el">κεράσι</span></span></li>
+      <li style="--w:500"><small>Medium 500</small> <span>cherry <span lang="uk">вишня</span> <span lang="el">κεράσι</span></span></li>
+      <li style="--w:600"><small>SemiBold 600</small> <span>cherry <span lang="uk">вишня</span> <span lang="el">κεράσι</span></span></li>
+      <li style="--w:700"><small>Bold 700</small> <span>cherry <span lang="uk">вишня</span> <span lang="el">κεράσι</span></span></li>
+      <li style="--w:800"><small>ExtraBold 800</small> <span>cherry <span lang="uk">вишня</span> <span lang="el">κεράσι</span></span></li>
+      <li style="--w:900"><small>Black 900</small> <span>cherry <span lang="uk">вишня</span> <span lang="el">κεράσι</span></span></li>
+      <li style="--w:1000"><small>ExtraBlack 1000</small> <span>cherry <span lang="uk">вишня</span> <span lang="el">κεράσι</span></span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="ukrainian" id="ukrainian">
+  <div class="wrap">
+    <h2>Two ї, one shared dot</h2>
+    <div class="yi">
+      <p class="yi-big" lang="uk"><span id="yi-word">її</span></p>
+      <div>
+        <p class="lead">«її» is the Ukrainian word for “her”. It puts four dots above two of the narrowest letters in the alphabet.</p>
+        <p>Here the pair is one drawing: the two inner dots merge into a single wider shape. If you want all four dots, turn on stylistic set 1.</p>
+        <label class="switch needs-js"><input type="checkbox" id="four"> <span>Show four dots</span></label>
+        <p><code>font-feature-settings: "ss01";</code></p>
+      </div>
+    </div>
+
+    <div class="details">
+      <div>
+        <p class="spec heavy" lang="uk"><span class="dots">їжі</span></p>
+        <h3>Round dots in bold</h3>
+        <p>In heavy weights the dots of ї are smaller than the dot of і. They stay round and hang over the stem.</p>
+      </div>
+      <div>
+        <p class="spec" lang="uk">за́мок замо́к</p>
+        <h3>Stress marks</h3>
+        <p>A castle or a lock: the accent decides. It sits on its own vowel, and on і it replaces the dot.</p>
+      </div>
+      <div>
+        <p class="spec" lang="uk" id="kern-word">То Уд АТ</p>
+        <h3>Kerning</h3>
+        <p>Cyrillic letters share the kerning of the Latin letters they resemble.</p>
+        <label class="switch needs-js"><input type="checkbox" id="kern" checked> <span>Kerning</span></label>
+      </div>
+      <div>
+        <p class="spec" lang="uk">Ґґ Єє Іі Її</p>
+        <h3>The full alphabet</h3>
+        <p>All 33 letters, the hryvnia ₴, №, both kinds of quotes «„“» and three apostrophes: пʼять, п’ять, п'ять.</p>
+      </div>
+    </div>
+
+    <blockquote lang="uk" class="pangram">Жебракують філософи при ґанку церкви в&nbsp;Гадячі, ще й шатро їхнє п’яне знаємо.</blockquote>
+    <p class="note">This pangram uses every Ukrainian letter. No native reader has reviewed the Ukrainian design yet, so treat it as a work in progress.</p>
+  </div>
+</section>
+
+<section class="scripts" id="scripts">
+  <div class="wrap">
+    <h2>Latin, Cyrillic, Greek</h2>
+    <div class="poems">
+      <figure>
+        <blockquote lang="en"><p>Morning and evening<br>Maids heard the goblins cry:<br>“Come buy our orchard fruits,<br>Come buy, come buy”</p></blockquote>
+        <figcaption>Christina Rossetti, 1862. Light, wide</figcaption>
+      </figure>
+      <figure>
+        <blockquote lang="uk"><p>Садок вишневий коло хати,<br>Хрущі над вишнями гудуть,<br>Плугатарі з плугами йдуть,<br>Співають ідучи дівчата</p></blockquote>
+        <figcaption>Taras Shevchenko, 1847. Bold</figcaption>
+      </figure>
+      <figure>
+        <blockquote lang="el"><p>Σα βγεις στον πηγαιμό για την Ιθάκη,<br>να εύχεσαι νάναι μακρύς ο δρόμος</p></blockquote>
+        <figcaption>C. P. Cavafy, 1911. ExtraBold, condensed</figcaption>
+      </figure>
+    </div>
+    <p class="words"><span lang="pl">żółć</span> <span lang="vi">Tiếng Việt</span> <span lang="cs">kůň</span> <span lang="tr">ığdır</span> <span lang="be">ўзаемны</span> <span lang="is">Þór</span> <span lang="kk">қазақ</span> <span lang="fr">cœur</span> <span lang="sr">љубав</span> <span lang="hu">őrült</span> <span lang="el">ψυχή</span></p>
+    <p class="note">Bulgarian and Serbian text gets the default letter shapes for now. Their local forms are not switched on.</p>
+  </div>
+</section>
+
+<section class="characters" id="characters">
+  <div class="wrap">
+    <h2><span data-fact="characters">801</span> characters</h2>
+    <noscript><p>Turn on JavaScript to browse the characters.</p></noscript>
+    <div class="choices needs-js" id="groups" role="group" aria-label="Character groups"></div>
+    <div class="browser needs-js">
+      <div class="inspector" aria-live="polite">
+        <p class="big" id="big" aria-hidden="true"></p>
+        <p id="char-name"></p>
+        <p id="char-code"></p>
+      </div>
+      <div class="grid" id="grid" role="group" aria-label="Characters. Use the arrow keys to move."></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="license" id="license">
+  <div class="wrap">
+    <h2>Free to use, change and share</h2>
+    <div class="columns">
+      <div>
+        <p>Round Sans is licensed under the <a href="OFL.txt">SIL Open Font License 1.1</a>. You can use it in print, apps and websites, paid work included. You can’t sell the font by itself.</p>
+        <p class="actions"><a class="button" href="RoundSans-0.100.zip" download>Download the font</a></p>
+        <p class="note">Version <span data-fact="version">0.100</span>, <span data-fact="zip-size">2.2 MB</span>. One variable TTF with the license. It also has the grade axis and eight fine-tuning axes that this page leaves out.</p>
+      </div>
+      <div>
+        <h3>Built on Roboto Flex</h3>
+        <p>Round Sans is a modified version of <a href="https://github.com/googlefonts/roboto-flex">Roboto Flex</a>, designed by David Berlow after Christian Robertson. Google Fonts credits Font Bureau, David Berlow, Santiago Orozco, Irene Vlachou, Ilya Ruderman, Yury Ostromentsky and Mikhail Strukov.</p>
+        <p>The roundness axis and the Ukrainian changes were added here. This is an independent project. None of the people or companies named above endorse it.</p>
+        <p>Copyright 2017 The Roboto Flex Project Authors.</p>
+      </div>
+      <div>
+        <h3>On the web</h3>
+        <p>This page uses a smaller <a href="assets/webfont.woff2" download>WOFF2 file</a> (<span data-fact="web-size">1.2 MB</span>) with five axes.</p>
+        <pre tabindex="0" aria-label="CSS example"><code>@font-face {
+  font-family: "Round Sans";
+  src: url("webfont.woff2");
+  font-weight: 100 1000;
+  font-stretch: 25% 151%;
+}
+h1 {
+  font-family: "Round Sans";
+  font-variation-settings: "ROND" 100;
+}</code></pre>
+      </div>
+    </div>
+  </div>
+</footer>
+<p class="status" role="status" id="status"></p>
+</body>
+</html>
