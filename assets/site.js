@@ -49,10 +49,40 @@ if (opening) {
   document.fonts.load('1em "Page Font"').then(run, run);
 }
 
+/* ---- Large text can rewrap as it rounds. Reserve its tallest height, so nothing below it moves. ---- */
+const large = $$("h2, blockquote");
+let heldWidth = 0;
+function hold() {
+  if (heldWidth === innerWidth) return;
+  heldWidth = innerWidth;
+  for (const el of large) el.style.minHeight = "";
+  const tallest = large.map(() => 0);
+  for (const rond of [0, 25, 50, 75, 100]) {
+    root.style.setProperty("--rond", rond);
+    large.forEach((el, i) => { tallest[i] = Math.max(tallest[i], el.getBoundingClientRect().height); });
+  }
+  root.style.setProperty("--rond", values.ROND);
+  large.forEach((el, i) => { el.style.minHeight = tallest[i] + "px"; });
+}
+document.fonts.load('1em "Page Font"').then(hold, hold);
+let holdTimer;
+addEventListener("resize", () => { clearTimeout(holdTimer); holdTimer = setTimeout(hold, 150); });
+
 /* ---- What rounding removes ---- */
 const cuts = $$("[data-cut]");
+/* Round letters stand closer together than sharp ones, so each is placed over its sharp letter. */
+function showCut(word) {
+  $(".cut-sharp").textContent = word;
+  $(".cut-round").replaceChildren(...FONT.overlay[word].map(([x, move], i) => {
+    const letter = document.createElement("b");
+    letter.textContent = [...word][i];
+    letter.style.left = `calc((${x} + ${move} * var(--rond) / 100) * 1em)`;
+    return letter;
+  }));
+}
+showCut(cuts[0].dataset.cut);
 for (const b of cuts) b.addEventListener("click", () => {
-  for (const s of $$(".cut span")) s.textContent = b.dataset.cut;
+  showCut(b.dataset.cut);
   press(cuts, b);
 });
 

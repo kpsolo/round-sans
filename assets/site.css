@@ -27,10 +27,12 @@ body {
   background: var(--mint);
   color: var(--pine);
   font: 400 1.125rem/1.5 "Page Font", system-ui, sans-serif;
-  font-variation-settings: "ROND" var(--rond);
+  font-variation-settings: "ROND" 100;
 }
+/* Letters change width as they round. Small text stays round, so its lines do not rebreak under the slider. */
+h2, h3, .bar-name, blockquote, .pangram, .spec, .big, .grid { font-variation-settings: "ROND" var(--rond); }
 h1, h2, h3, p, ol, figure, blockquote, pre { margin: 0; padding: 0; }
-h2 { font-size: clamp(2.25rem, 5.2vw, 4.75rem); line-height: 1; font-weight: 850; text-wrap: balance; }
+h2 { font-size: clamp(2.125rem, 5.2vw, 4.75rem); line-height: 1; font-weight: 850; text-wrap: balance; }
 h3 { font-size: 1.375rem; line-height: 1.2; font-weight: 750; }
 a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: .08em; }
 button, input { font: inherit; font-variation-settings: inherit; color: inherit; }
@@ -62,7 +64,7 @@ input[type="range"]::-moz-range-thumb { width: var(--thumb); height: var(--thumb
 
 .button {
   display: inline-block; padding: .8rem 1.5rem; border: 2px solid var(--pine); background: var(--pine); color: var(--white);
-  font-weight: 650; line-height: 1.2; text-decoration: none; cursor: pointer; border-radius: calc(var(--r) * 1.6rem);
+  font-weight: 650; line-height: 1.2; white-space: nowrap; text-decoration: none; cursor: pointer; border-radius: calc(var(--r) * 1.6rem);
 }
 .button:hover { background: var(--cherry); border-color: var(--cherry); color: var(--white); }
 .button.quiet { background: none; color: inherit; }
@@ -105,12 +107,13 @@ input[type="range"]::-moz-range-thumb { width: var(--thumb); height: var(--thumb
 
 /* Hero */
 .hero {
-  display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: clamp(1.5rem, 4vw, 4rem); align-content: center;
+  --size: min(26.5vw, 26rem, 40svh);
+  /* Room for "Sans" at its widest, so the text beside it stays put when the word rounds. */
+  display: grid; grid-template-columns: calc(2.635 * var(--size)) minmax(0, 1fr); column-gap: clamp(1.5rem, 4vw, 4rem); align-content: center;
   min-height: calc(100svh - var(--bar-height)); padding: 0 var(--edge) 2rem;
 }
 .hero h1 { display: contents; }
 .hero h1 span {
-  --size: min(27vw, 26rem, 40svh);
   font-size: var(--size); line-height: .8; font-weight: 1000; font-stretch: 112%; margin-left: -.02em;
   font-variation-settings: "opsz" 60, "ROND" var(--rond);
 }
@@ -128,6 +131,8 @@ input[type="range"]::-moz-range-thumb { width: var(--thumb); height: var(--thumb
 .cut span { display: block; margin-left: -.05em; }
 .cut-sharp { color: var(--cherry); font-variation-settings: "opsz" 30, "ROND" 0; }
 .cut-round { position: absolute; inset: 0; font-variation-settings: "opsz" 30, "ROND" var(--rond); }
+.cut-round b { position: absolute; top: 0; font-weight: inherit; }
+html:not(.js) .cut-sharp { visibility: hidden; }
 .cut-controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; }
 .three { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.5rem var(--gap); margin-top: 3rem; font-size: 1.25rem; line-height: 1.45; }
 
@@ -213,12 +218,12 @@ pre { overflow-x: auto; font: inherit; font-size: 1rem; }
 @media (max-width: 64rem) {
   .bar nav { display: none; }
   .bar { justify-content: space-between; }
-  .hero { grid-template-columns: 1fr; align-content: start; padding-top: 1.5rem; min-height: 0; }
-  .hero h1 span { --size: 25.5vw; }
+  .hero { --size: 25.5vw; grid-template-columns: 1fr; align-content: start; padding-top: 1.5rem; min-height: 0; }
   .hero-text { padding-top: 1.75rem; }
 }
 @media (max-width: 48rem) {
-  .bar-round input { width: 6.5rem; }
+  .bar-round input { width: min(6.5rem, 100vw - 16.5rem); }
+  .sample { min-height: 19rem; }
   .weight-list li { grid-template-columns: 1fr; margin-bottom: .5rem; }
   .weight-list > li > span { font-size: 9.6vw; }
   .weight-list small { font-size: 1rem; }
