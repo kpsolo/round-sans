@@ -1,3 +1,4 @@
+/* Upright, optical size from 14. site.js adds the slanted and the full version when they are needed. */
 @font-face {
   font-family: "Page Font";
   src: url("webfont.woff2") format("woff2");
@@ -91,6 +92,8 @@ input[type="range"]::-moz-range-thumb { width: var(--thumb); height: var(--thumb
 }
 .switch input:checked { background: var(--cherry); }
 .switch input:checked::after { translate: 1.375rem 0; }
+/* Halfway while the font for it loads */
+.switch input[aria-busy="true"]::after { translate: .6875rem 0; }
 
 /* Top bar */
 .bar {
@@ -144,6 +147,7 @@ html:not(.js) .cut-sharp { visibility: hidden; }
   font-size: calc(var(--size, 96) * 1px); line-height: 1.1; overflow-wrap: anywhere; outline-offset: 4px; caret-color: var(--cherry);
   font-variation-settings: "wght" var(--wght, 700), "wdth" var(--wdth, 100), "opsz" var(--opsz, 36), "slnt" var(--slnt, 0), "ROND" var(--rond);
 }
+.sample.full { font-family: "Page Font Full", "Page Font", system-ui, sans-serif; }
 .samples { margin-top: 1rem; }
 .sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(14rem, 26%), 1fr)); gap: 1rem var(--gap); margin-top: 2rem; }
 .sliders label, .weight-controls label:first-child { display: grid; grid-template-columns: 1fr auto; font-weight: 650; }
@@ -162,8 +166,9 @@ output { font-variant-numeric: tabular-nums; }
 .weight-list li { display: grid; grid-template-columns: 11rem 1fr; align-items: baseline; }
 .weight-list > li > span {
   font-size: min(5.6vw, 5.7rem); line-height: 1.2; white-space: nowrap;
-  font-variation-settings: "wght" var(--w), "wdth" var(--listwdth, 100), "opsz" 60, "slnt" var(--listslnt, 0), "ROND" var(--rond);
+  font-variation-settings: "wght" var(--w), "wdth" var(--listwdth, 100), "opsz" 60, "ROND" var(--rond);
 }
+.weight-list.slanted > li > span { font-style: oblique 10deg; }
 .weight-list small { font-size: 1.125rem; }
 
 /* Ukrainian */

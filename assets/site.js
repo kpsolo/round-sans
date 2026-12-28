@@ -4,6 +4,13 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const root = document.documentElement;
 const press = (buttons, active) => buttons.forEach(b => b.setAttribute("aria-pressed", String(b === active)));
 
+/* ---- Extra fonts. The page loads upright letters for sizes from 14 up; the rest arrives when a visitor asks for it.
+   A font joins the page only once it is here, so text never drops to a system font. A failed download can be tried again. ---- */
+const extra = {};
+const loadFont = (file, family, style = "normal") => extra[file] ??=
+  new FontFace(family, `url(assets/${file}.woff2)`, { style, weight: "100 1000", stretch: "25% 151%" }).load()
+    .then(face => { document.fonts.add(face); }, error => { extra[file] = null; throw error; });
+
 /* ---- Axes. Every control with the same data-axis stays in step. ---- */
 const values = { ROND: 100, wght: 700, wdth: 100, opsz: 36, slnt: 0, size: innerWidth < 700 ? 56 : 96, listwdth: 100 };
 const controls = $$("[data-axis]");
@@ -20,6 +27,22 @@ function set(axis, value) {
   for (const el of $$(`[data-out="${axis}"]`)) el.textContent = Math.round(value);
   if (axis === "ROND") press($$("[data-rond]"), $(`[data-rond="${value}"]`));
   $("#css-out").textContent = css();
+  showWait();
+}
+
+/* Slanted letters and optical sizes under 14 need the full font. */
+let full = "";
+function showWait() {
+  for (const [axis, missing] of [["slnt", values.slnt < 0], ["opsz", values.opsz < 14]])
+    $(`[data-out="${axis}"]`).textContent = missing && full !== "ready" ? full : Math.round(values[axis]);
+}
+function needFull() {
+  if (full === "ready" || full === "loading") return;
+  full = "loading";
+  loadFont("webfont-full", "Page Font Full").then(
+    () => { full = "ready"; $("#sample").classList.add("full"); },
+    () => { full = "not loaded"; },
+  ).then(showWait);
 }
 const css = () => `font-variation-settings: ` +
   ["wght", "wdth", "opsz", "slnt", "ROND"].map(a => `"${a}" ${Math.round(values[a])}`).join(", ") + ";";
@@ -28,7 +51,10 @@ for (const axis in values) set(axis, values[axis]);
 document.addEventListener("input", e => {
   if (!e.target.dataset.axis) return;
   opening = false;
-  set(e.target.dataset.axis, e.target.value);
+  const { axis } = e.target.dataset, value = Number(e.target.value);
+  /* Optical size: start on the way down, so the font is here by 14. */
+  if (axis === "slnt" || (axis === "opsz" && value < Math.min(values.opsz, 36))) needFull();
+  set(axis, value);
 });
 for (const b of $$("[data-rond]")) b.addEventListener("click", () => { opening = false; set("ROND", b.dataset.rond); });
 
@@ -64,9 +90,12 @@ function hold() {
   root.style.setProperty("--rond", values.ROND);
   large.forEach((el, i) => { el.style.minHeight = tallest[i] + "px"; });
 }
-document.fonts.load('1em "Page Font"').then(hold, hold);
+/* Only once the font is here: heights measured in the system font would be wrong and stay. */
 let holdTimer;
-addEventListener("resize", () => { clearTimeout(holdTimer); holdTimer = setTimeout(hold, 150); });
+document.fonts.load('1em "Page Font"').then(hold, hold).then(() => addEventListener("resize", () => {
+  clearTimeout(holdTimer);
+  holdTimer = setTimeout(hold, 150);
+}));
 
 /* ---- What rounding removes ---- */
 const cuts = $$("[data-cut]");
@@ -102,7 +131,15 @@ $("#copy").addEventListener("click", async e => {
 });
 
 /* ---- Switches ---- */
-$("#slanted").addEventListener("change", e => root.style.setProperty("--listslnt", e.target.checked ? -10 : 0));
+$("#slanted").addEventListener("change", async ({ target }) => {
+  if (target.checked) {
+    target.setAttribute("aria-busy", "true");
+    try { await loadFont("webfont-slanted", "Page Font", "oblique 10deg"); }
+    catch { target.checked = false; $("#status").textContent = "The slanted font did not load. Try again."; }
+    target.removeAttribute("aria-busy");
+  }
+  $(".weight-list").classList.toggle("slanted", target.checked);
+});
 $("#four").addEventListener("change", e => { $("#yi-word").style.fontFeatureSettings = e.target.checked ? '"ss01"' : ""; });
 $("#kern").addEventListener("change", e => { $("#kern-word").style.fontKerning = e.target.checked ? "" : "none"; });
 

@@ -230,16 +230,26 @@
       </div>
       <div>
         <h3>On the web</h3>
-        <p>This page uses a smaller <a href="assets/webfont.woff2" download>WOFF2 file</a> (<span data-fact="web-size">1.8 MB</span>) with five axes.</p>
+        <p>This page loads a smaller <a href="assets/webfont.woff2" download>WOFF2 file</a> (<span data-fact="web-size">0.85 MB</span>) with upright letters for text of 14 px and up. <a href="assets/webfont-slanted.woff2" download>Slanted letters</a> (<span data-fact="slanted-size">0.93 MB</span>) load when you switch them on. The slant and optical size sliders load <a href="assets/webfont-full.woff2" download>a third file</a> (<span data-fact="full-size">1.83 MB</span>) with every angle and size.</p>
         <pre tabindex="0" aria-label="CSS example"><code>@font-face {
   font-family: "Round Sans";
   src: url("webfont.woff2");
   font-weight: 100 1000;
   font-stretch: 25% 151%;
 }
+@font-face {
+  font-family: "Round Sans";
+  src: url("webfont-slanted.woff2");
+  font-weight: 100 1000;
+  font-stretch: 25% 151%;
+  font-style: oblique 10deg;
+}
 h1 {
   font-family: "Round Sans";
   font-variation-settings: "ROND" 100;
+}
+em {
+  font-style: oblique 10deg;
 }</code></pre>
       </div>
     </div>
